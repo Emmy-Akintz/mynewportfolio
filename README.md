@@ -52,4 +52,10 @@ Edit [`client/src/lib/content/books.md`](client/src/lib/content/books.md) (`Titl
 
 ## Deploy (Netlify)
 
-Root [`netlify.toml`](netlify.toml) builds `client/` with `@netlify/plugin-nextjs`. Ensure dashboard env vars above are set, then deploy from `main`.
+Root [`netlify.toml`](netlify.toml) builds `client/` with `@netlify/plugin-nextjs` and `publish = ".next"`.
+
+After switching from the old Vite app, in the Netlify UI also:
+
+1. **Build settings** → Publish directory should be `.next` (or clear UI override so `netlify.toml` wins — not `dist`)
+2. **Redirects** → delete the legacy SPA rule `/* → /index.html` (status 200)
+3. Set env vars above, then redeploy `main`

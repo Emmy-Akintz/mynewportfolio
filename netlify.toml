@@ -1,6 +1,14 @@
+# Next.js on Netlify — do NOT use Vite-style publish=dist or SPA /* → /index.html redirects.
+# In Netlify UI Site settings → Build & deploy:
+#   1. Clear Publish directory (or leave unset; this file sets .next)
+#   2. Remove any legacy redirect: /*  /index.html  200
+#   3. Base directory can stay empty here (set via base below) or match "client"
+
 [build]
   base = "client"
   command = "pnpm run build"
+  # Required so UI "client/dist" does not win and break @netlify/plugin-nextjs
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "20"

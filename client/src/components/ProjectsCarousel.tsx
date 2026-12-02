@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import {
   useCallback,
-  useEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -14,6 +13,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Project } from '@/lib/content/software'
 import { ProjectPreview } from '@/components/ProjectPreview'
+import { useMatchMedia } from '@/hooks/useMatchMedia'
 
 function wrapIndex(index: number, length: number) {
   return ((index % length) + length) % length
@@ -26,18 +26,10 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
   const [hovering, setHovering] = useState(false)
   const [side, setSide] = useState<'prev' | 'next'>('next')
   const [cursor, setCursor] = useState({ x: 0, y: 0 })
-  const [finePointer, setFinePointer] = useState(false)
+  const finePointer = useMatchMedia('(hover: hover) and (pointer: fine)')
   const stageRef = useRef<HTMLDivElement>(null)
   const touchStartX = useRef<number | null>(null)
   const reduceMotion = useReducedMotion()
-
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
-    setFinePointer(mq.matches)
-    const onChange = () => setFinePointer(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
 
   const go = useCallback(
     (dir: 1 | -1) => {

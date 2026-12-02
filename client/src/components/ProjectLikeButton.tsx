@@ -1,23 +1,42 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
+
+function readLiked(key: string) {
+  if (typeof window === 'undefined') return false
+  return localStorage.getItem(key) === '1'
+}
 
 export function ProjectLikeButton({ projectSlug }: { projectSlug: string }) {
   const key = `emmy-like:${projectSlug}`
-  const [liked, setLiked] = useState(false)
-  const [hydrated, setHydrated] = useState(false)
 
-  useEffect(() => {
-    setLiked(localStorage.getItem(key) === '1')
-    setHydrated(true)
-  }, [key])
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === key || event.key === null) onStoreChange()
+      }
+      window.addEventListener('storage', onStorage)
+      window.addEventListener(`emmy-like-change:${key}`, onStoreChange)
+      return () => {
+        window.removeEventListener('storage', onStorage)
+        window.removeEventListener(`emmy-like-change:${key}`, onStoreChange)
+      }
+    },
+    [key],
+  )
+
+  const liked = useSyncExternalStore(subscribe, () => readLiked(key), () => false)
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
 
   const toggle = () => {
     const next = !liked
-    setLiked(next)
     localStorage.setItem(key, next ? '1' : '0')
-    // Clear legacy accumulating counter if present
     localStorage.removeItem(`${key}:count`)
+    window.dispatchEvent(new Event(`emmy-like-change:${key}`))
   }
 
   return (

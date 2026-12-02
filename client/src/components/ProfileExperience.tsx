@@ -27,13 +27,19 @@ export function ProfileExperience({
   const { unlocked, activeProfile, unlock, setProfile } = useProfileTheme()
   const [compact, setCompact] = useState(false)
   const [pulseKey, setPulseKey] = useState(0)
-  const [byProfile, setByProfile] = useState(stats.byProfile)
+  const [visitBonus, setVisitBonus] = useState<Record<ProfileId, number>>({
+    software: 0,
+    music: 0,
+    podcast: 0,
+  })
   const gateRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
 
-  useEffect(() => {
-    setByProfile(stats.byProfile)
-  }, [stats.byProfile])
+  const byProfile = {
+    software: stats.byProfile.software + visitBonus.software,
+    music: stats.byProfile.music + visitBonus.music,
+    podcast: stats.byProfile.podcast + visitBonus.podcast,
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -43,9 +49,12 @@ export function ProfileExperience({
       }
       setCompact(window.scrollY > 220)
     }
-    onScroll()
+    const raf = requestAnimationFrame(onScroll)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [unlocked])
 
   const handleSelect = async (profile: ProfileId) => {
@@ -54,7 +63,7 @@ export function ProfileExperience({
     setPulseKey((k) => k + 1)
     const counted = await logProfileVisit(profile)
     if (counted) {
-      setByProfile((prev) => ({ ...prev, [profile]: prev[profile] + 1 }))
+      setVisitBonus((prev) => ({ ...prev, [profile]: prev[profile] + 1 }))
     }
     requestAnimationFrame(() => {
       document.getElementById('world')?.scrollIntoView({ behavior: 'smooth', block: 'start' })

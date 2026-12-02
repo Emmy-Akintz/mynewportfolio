@@ -7,13 +7,15 @@ interface MongooseCache {
   promise: Promise<typeof mongoose> | null
 }
 
-declare global {
-  // eslint-disable-next-line no-var
-  var mongooseCache: MongooseCache | undefined
+const globalForMongoose = globalThis as typeof globalThis & {
+  mongooseCache?: MongooseCache
 }
 
-const cached: MongooseCache = global.mongooseCache ?? { conn: null, promise: null }
-global.mongooseCache = cached
+const cached: MongooseCache = globalForMongoose.mongooseCache ?? {
+  conn: null,
+  promise: null,
+}
+globalForMongoose.mongooseCache = cached
 
 export async function connectMongo() {
   if (!MONGODB_URI) {

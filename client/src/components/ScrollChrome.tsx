@@ -46,7 +46,7 @@ export function ScrollChrome() {
       raf = requestAnimationFrame(measure)
     }
 
-    measure()
+    raf = requestAnimationFrame(measure)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {

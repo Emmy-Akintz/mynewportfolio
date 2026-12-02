@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { skills } from '@/lib/content/software'
+import { useMatchMedia } from '@/hooks/useMatchMedia'
 
 type Body = {
   id: string
@@ -32,15 +33,7 @@ export function FloatingSkillsCloud() {
   const rafRef = useRef<number | null>(null)
   const lastRef = useRef<number>(0)
   const [ready, setReady] = useState(false)
-  const [reduceMotion, setReduceMotion] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(mq.matches)
-    const onChange = () => setReduceMotion(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
+  const reduceMotion = useMatchMedia('(prefers-reduced-motion: reduce)')
 
   useEffect(() => {
     const container = containerRef.current
