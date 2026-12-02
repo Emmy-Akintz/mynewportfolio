@@ -1,2 +1,2 @@
-allowBuilds:
-  esbuild: true
+minimumReleaseAgeExclude:
+  - mongoose@9.13.0
