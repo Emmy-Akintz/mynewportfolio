@@ -45,10 +45,10 @@ export function ProjectLikeButton({ projectSlug }: { projectSlug: string }) {
       onClick={toggle}
       className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text)]"
       aria-pressed={liked}
+      aria-label={liked ? 'Unlike this project' : 'Like this project'}
       disabled={!hydrated}
     >
       <span className={liked ? 'text-[var(--accent)]' : ''}>{liked ? '♥' : '♡'}</span>
-      <span>{liked ? 1 : 0}</span>
     </button>
   )
 }

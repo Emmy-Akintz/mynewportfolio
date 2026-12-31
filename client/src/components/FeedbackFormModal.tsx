@@ -62,7 +62,7 @@ export function FeedbackFormModal({
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-[var(--text)]">
-            Feedbacks ({feedback.length})
+            Feedback
           </h3>
           <button
             type="button"
@@ -74,9 +74,6 @@ export function FeedbackFormModal({
         </div>
 
         <div className="mt-5 space-y-4">
-          {feedback.length === 0 && (
-            <p className="text-sm text-[var(--muted)]">No feedback yet. Be the first.</p>
-          )}
           {feedback.map((item) => (
             <article
               key={`${item.name}-${item.createdAt}-${item.message.slice(0, 12)}`}

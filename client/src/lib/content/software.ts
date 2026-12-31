@@ -119,7 +119,7 @@ export const projects: Project[] = [
     about:
       'Taskipline is a goal-driven productivity platform with short-lived access tokens and refresh tokens for secure sessions. The REST API follows MVC architecture. Users create nested task groups, standalone tasks, and overarching goals with dynamic progress tracking and reminder logic.',
     tech: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
-    liveUrl: null,
+    liveUrl: 'https://taskipline.com.ng',
     githubUrl: null,
     previewImage: null,
   },

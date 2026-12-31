@@ -6,7 +6,6 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useProfileTheme } from '@/components/providers/ProfileThemeProvider'
 import { logProfileVisit } from '@/components/VisitBeacon'
 import { profileMeta, type ProfileId } from '@/lib/themes'
-import type { VisitStats } from '@/lib/analytics'
 import type { Book } from '@/lib/content/books'
 import { SoftwareWorld } from '@/components/worlds/SoftwareWorld'
 import { MusicWorld } from '@/components/worlds/MusicWorld'
@@ -17,29 +16,12 @@ import { FadeIn } from '@/components/Motion'
 
 const order: ProfileId[] = ['software', 'music', 'podcast']
 
-export function ProfileExperience({
-  stats,
-  books,
-}: {
-  stats: VisitStats
-  books: Book[]
-}) {
+export function ProfileExperience({ books }: { books: Book[] }) {
   const { unlocked, activeProfile, unlock, setProfile } = useProfileTheme()
   const [compact, setCompact] = useState(false)
   const [pulseKey, setPulseKey] = useState(0)
-  const [visitBonus, setVisitBonus] = useState<Record<ProfileId, number>>({
-    software: 0,
-    music: 0,
-    podcast: 0,
-  })
   const gateRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
-
-  const byProfile = {
-    software: stats.byProfile.software + visitBonus.software,
-    music: stats.byProfile.music + visitBonus.music,
-    podcast: stats.byProfile.podcast + visitBonus.podcast,
-  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -61,10 +43,7 @@ export function ProfileExperience({
     if (!unlocked) unlock(profile)
     else setProfile(profile)
     setPulseKey((k) => k + 1)
-    const counted = await logProfileVisit(profile)
-    if (counted) {
-      setVisitBonus((prev) => ({ ...prev, [profile]: prev[profile] + 1 }))
-    }
+    await logProfileVisit(profile)
     requestAnimationFrame(() => {
       document.getElementById('world')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
@@ -95,7 +74,7 @@ export function ProfileExperience({
                         : 'border-[var(--border)] hover:border-[var(--accent)]'
                     }`}
                     aria-label={`Switch to ${meta.shortLabel}`}
-                    title={`${meta.shortLabel} · ${byProfile[id].toLocaleString()} visits`}
+                    title={meta.shortLabel}
                     animate={
                       active && !reduceMotion
                         ? { boxShadow: ['0 0 0 0 rgba(0,0,0,0)', '0 0 0 8px color-mix(in oklab, var(--accent) 25%, transparent)', '0 0 0 0 rgba(0,0,0,0)'] }
@@ -162,9 +141,6 @@ export function ProfileExperience({
                 <div className="mt-6 flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-[var(--accent)]">
                     {meta.cta} →
-                  </span>
-                  <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--muted)]">
-                    {byProfile[id].toLocaleString()} visits
                   </span>
                 </div>
               </motion.button>

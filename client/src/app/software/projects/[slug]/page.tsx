@@ -8,7 +8,6 @@ import { FeedbackFormModal } from '@/components/FeedbackFormModal'
 import { ProjectLikeButton } from '@/components/ProjectLikeButton'
 import { ProjectPreview } from '@/components/ProjectPreview'
 import { getProject, projects } from '@/lib/content/software'
-import { getVisitStats } from '@/lib/analytics'
 import { connectMongo } from '@/lib/mongodb'
 import { Feedback } from '@/lib/models/Feedback'
 import { connection } from 'next/server'
@@ -76,11 +75,11 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProject(slug)
   if (!project) notFound()
 
-  const [stats, feedback] = await Promise.all([getVisitStats(), getFeedback(slug)])
+  const feedback = await getFeedback(slug)
 
   return (
     <>
-      <SiteHeader siteVisits={stats.siteTotal} />
+      <SiteHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
         <div className="mb-6 flex items-center justify-between gap-3">
           <Link href="/" className="text-sm text-[var(--muted)] hover:text-[var(--accent)]">
@@ -149,7 +148,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <ContactCTA />
         </div>
       </main>
-      <SiteFooter stats={stats} />
+      <SiteFooter />
     </>
   )
 }
