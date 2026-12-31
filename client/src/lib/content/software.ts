@@ -95,20 +95,21 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {
-    slug: 'jonjer',
-    title: 'Jonjer',
-    subtitle: 'Full-Stack Job Service Marketplace',
-    period: 'Apr 2026 – Present',
-    description:
-      'A service-based marketplace connecting employers and artisans with weighted matching, KYC credit scoring, and Squad payment settlements.',
-    about:
-      'Jonjer is a comprehensive service marketplace built from scratch. It features role-based dashboards, a weighted matching engine based on skills, geography, and compensation, plus an alternative credit-scoring layer derived from profile depth, KYC verification, and transaction history. Financial settlements run through Squad.',
-    tech: ['Next.js', 'MongoDB', 'Tailwind CSS', 'Node.js', 'Express'],
-    liveUrl: null,
-    githubUrl: null,
-    previewImage: null,
-  },
+  // Jonjer hidden 2026-12-31: not deployed yet (no live URL). Uncomment when it ships.
+  // {
+  //   slug: 'jonjer',
+  //   title: 'Jonjer',
+  //   subtitle: 'Full-Stack Job Service Marketplace',
+  //   period: 'Apr 2026 – Present',
+  //   description:
+  //     'A service-based marketplace connecting employers and artisans with weighted matching, KYC credit scoring, and Squad payment settlements.',
+  //   about:
+  //     'Jonjer is a comprehensive service marketplace built from scratch. It features role-based dashboards, a weighted matching engine based on skills, geography, and compensation, plus an alternative credit-scoring layer derived from profile depth, KYC verification, and transaction history. Financial settlements run through Squad.',
+  //   tech: ['Next.js', 'MongoDB', 'Tailwind CSS', 'Node.js', 'Express'],
+  //   liveUrl: null,
+  //   githubUrl: null,
+  //   previewImage: null,
+  // },
   {
     slug: 'taskipline',
     title: 'Taskipline',
@@ -121,7 +122,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
     liveUrl: 'https://taskipline.com.ng',
     githubUrl: null,
-    previewImage: null,
+    previewImage: '/projects/taskipline.svg',
   },
   {
     slug: 'toraaah',
@@ -148,7 +149,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'React', 'Tailwind CSS'],
     liveUrl: null,
     githubUrl: null,
-    previewImage: null,
+    previewImage: '/projects/interswitch-hackathon.svg',
   },
   {
     slug: 'alpinist-hackathon',
@@ -162,7 +163,7 @@ export const projects: Project[] = [
     tech: ['React', 'Vite', 'Express.js'],
     liveUrl: null,
     githubUrl: null,
-    previewImage: null,
+    previewImage: '/projects/alpinist-hackathon.svg',
   },
   {
     slug: 'larry-pat-foods',

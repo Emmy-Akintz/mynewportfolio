@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600" viewBox="0 0 2560 1600">
+<defs>
+<radialGradient id="g1" cx="16%" cy="18%" r="55%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.38"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="88%" cy="10%" r="50%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3" cx="58%" cy="95%" r="60%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="2560" height="1600" fill="#0b0b0c"/>
+<rect width="2560" height="1600" fill="url(#g1)"/>
+<rect width="2560" height="1600" fill="url(#g2)"/>
+<rect width="2560" height="1600" fill="url(#g3)"/>
+<text x="1580" y="1420" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="1250" font-weight="700" fill="#a78bfa" fill-opacity="0.14">A</text>
+<rect x="220" y="300" width="110" height="14" fill="#a78bfa"/>
+<text x="220" y="412" font-family="ui-monospace, Menlo, monospace" font-size="52" letter-spacing="2" fill="#a78bfa">HACKATHON BUILD · 3RD PLACE</text>
+<text x="212" y="675.0" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="250" font-weight="700" fill="#f3f3f3">Alpinist</text><text x="212" y="960.0" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="250" font-weight="700" fill="#f3f3f3">Hackathon</text>
+<text x="220" y="1138" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="68" fill="#a8a8af">AI-driven timetable management</text>
+<rect x="220" y="1300" width="214" height="96" rx="48" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><text x="252" y="1364" font-family="ui-monospace, Menlo, monospace" font-size="50" fill="#f3f3f3">React</text><rect x="470" y="1300" width="184" height="96" rx="48" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><text x="502" y="1364" font-family="ui-monospace, Menlo, monospace" font-size="50" fill="#f3f3f3">Vite</text><rect x="690" y="1300" width="364" height="96" rx="48" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><text x="722" y="1364" font-family="ui-monospace, Menlo, monospace" font-size="50" fill="#f3f3f3">Express.js</text>
+<text x="2340" y="1364" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="50" fill="#a8a8af">2024</text>
+</svg>
