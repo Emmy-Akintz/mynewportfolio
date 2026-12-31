@@ -60,7 +60,6 @@ export const experiences = [
     role: 'Mobile Application Developer',
     period: 'Jan 2025 – Jun 2025',
     location: 'Nigeria',
-    link: { href: 'https://toraaah.com', label: 'Toraaah' },
     highlights: [
       'Co-developed a React Native (Expo) app for 30+ early adopters with custom component abstractions.',
       'Built an offline-first sync system with Redux Toolkit, RTK Query, Redux Persist, and AsyncStorage.',
@@ -72,7 +71,6 @@ export const experiences = [
     role: 'Front-end Web Developer',
     period: 'Apr 2024 – Jan 2025',
     location: 'Nigeria',
-    link: { href: 'https://toraaah.com', label: 'Toraaah' },
     highlights: [
       'Launched and overhauled the main marketing landing page for performance, responsiveness, and SEO.',
       'Built a custom responsive video player and YouTube-inspired web video editor with Next.js.',
@@ -127,16 +125,16 @@ export const projects: Project[] = [
   {
     slug: 'toraaah',
     title: 'Toraaah',
-    subtitle: 'Media Platform (Web & Mobile)',
+    subtitle: 'Media Platform Case Study (Web & Mobile)',
     period: 'Apr 2024 – Jun 2025',
     description:
       'Marketing site, video editor, RSS podcast feeds, and a React Native mobile app with offline-first architecture.',
     about:
-      'Built across web and mobile for Toraaah: responsive marketing pages, a custom video player and editor, typed SVG design system assets, Spotify integrations, and an offline-first React Native client with optimistic mutation queues.',
+      "I built and maintained Toraaah's web presence for over a year: responsive marketing pages, a custom video player and editor, typed SVG design system assets, Spotify integrations, and an offline-first React Native client with optimistic mutation queues. The company has since wound down, so this case study stands as the record of that work.",
     tech: ['Next.js', 'React Native', 'Expo', 'Redux Toolkit', 'RTK Query'],
-    liveUrl: 'https://toraaah.com',
+    liveUrl: null,
     githubUrl: null,
-    previewImage: '/projects/toraaah.png',
+    previewImage: '/projects/toraaah.svg',
   },
   {
     slug: 'interswitch-hackathon',
