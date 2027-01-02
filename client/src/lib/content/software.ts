@@ -90,6 +90,7 @@ export type Project = {
   liveUrl: string | null
   githubUrl: string | null
   previewImage: string | null
+  socialLinks?: { label: string; handle: string; href: string }[]
 }
 
 export const projects: Project[] = [
@@ -121,6 +122,12 @@ export const projects: Project[] = [
     liveUrl: 'https://taskipline.com.ng',
     githubUrl: null,
     previewImage: '/projects/taskipline.svg',
+    socialLinks: [
+      { label: 'Instagram', handle: '@taskipline', href: 'https://www.instagram.com/taskipline/' },
+      { label: 'Threads', handle: '@taskipline', href: 'https://www.threads.com/@taskipline' },
+      { label: 'X', handle: '@taskipline', href: 'https://x.com/taskipline' },
+      { label: 'LinkedIn', handle: 'Taskipline', href: 'https://www.linkedin.com/company/taskipline' },
+    ],
   },
   {
     slug: 'toraaah',
@@ -135,6 +142,11 @@ export const projects: Project[] = [
     liveUrl: 'https://toraaah.com',
     githubUrl: null,
     previewImage: '/projects/toraaah.svg',
+    socialLinks: [
+      { label: 'Instagram', handle: '@get_toraaah', href: 'https://www.instagram.com/get_toraaah/' },
+      { label: 'LinkedIn', handle: 'Toraaah', href: 'https://www.linkedin.com/company/toraaah' },
+      { label: 'Google Play', handle: 'Toraaah app', href: 'https://play.google.com/store/apps/details?id=com.toraaah.toraaah' },
+    ],
   },
   {
     slug: 'interswitch-hackathon',
