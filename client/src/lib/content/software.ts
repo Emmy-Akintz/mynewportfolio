@@ -125,14 +125,14 @@ export const projects: Project[] = [
   {
     slug: 'toraaah',
     title: 'Toraaah',
-    subtitle: 'Media Platform Case Study (Web & Mobile)',
+    subtitle: 'Spiritual Growth Platform — Live (Web & Mobile)',
     period: 'Apr 2024 – Jun 2025',
     description:
-      'Marketing site, video editor, RSS podcast feeds, and a React Native mobile app with offline-first architecture.',
+      'Live spiritual growth platform: marketing site, sermons, Bible study, prayer tracking, and a React Native mobile app with offline-first architecture.',
     about:
-      "I built and maintained Toraaah's web presence for over a year: responsive marketing pages, a custom video player and editor, typed SVG design system assets, Spotify integrations, and an offline-first React Native client with optimistic mutation queues. The company has since wound down, so this case study stands as the record of that work.",
+      "I built and maintained Toraaah's web and mobile presence for over a year: responsive marketing pages, a custom video player and editor, typed SVG design system assets, Spotify integrations, and an offline-first React Native client with optimistic mutation queues. The site was offline for a period, but Toraaah is live again at toraaah.com as an all-in-one spiritual growth app for sermons, Bible study, prayer consistency, streaks and rewards.",
     tech: ['Next.js', 'React Native', 'Expo', 'Redux Toolkit', 'RTK Query'],
-    liveUrl: null,
+    liveUrl: 'https://toraaah.com',
     githubUrl: null,
     previewImage: '/projects/toraaah.svg',
   },
