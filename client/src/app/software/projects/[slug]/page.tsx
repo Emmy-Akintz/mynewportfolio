@@ -135,6 +135,20 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
+        {project.socialLinks && project.socialLinks.length > 0 && (
+          <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6" aria-label={`${project.title} social media`}>
+            <h2 className="text-lg font-semibold text-[var(--text)]">Follow {project.title}</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">Official project accounts and app listing.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.socialLinks.map((social) => (
+                <a key={social.href} href={social.href} target="_blank" rel="noreferrer" className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]">
+                  {social.label} · {social.handle} ↗
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <h2 className="text-lg font-semibold text-[var(--text)]">About This Project</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{project.about}</p>
